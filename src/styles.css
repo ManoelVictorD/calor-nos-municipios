@@ -109,7 +109,7 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 
 /* Contencao responsiva: nenhum bloco estoura a largura do aparelho. */
 .assinatura { max-width: 100%; overflow-wrap: anywhere; }
-.topo-grade, .coluna, .painel { max-width: 100%; }
+.painel { max-width: 100%; }
 .coluna > *, .topo-grade > *, .painel > * { min-width: 0; }
 .bi-filtros label { min-width: 0; }
 .bi-filtros select, .bi-filtros input { max-width: 100%; }
