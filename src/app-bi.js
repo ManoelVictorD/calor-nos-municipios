@@ -16,7 +16,7 @@ function registrosFiltrados() {
 }
 function barras(itens, rotulo) {
   const caixa = el('div', 'grafico');
-  caixa.setAttribute('role', 'img');
+  caixa.setAttribute('role', 'group');
   caixa.setAttribute('aria-label', rotulo);
   const max = Math.max(1, ...itens.map((i) => i.valor));
   for (const item of itens) {
@@ -36,7 +36,7 @@ function barras(itens, rotulo) {
 }
 function linhaSerie(pontos) {
   const caixa = el('div', 'grafico serie');
-  caixa.setAttribute('role', 'img');
+  caixa.setAttribute('role', 'group');
   caixa.setAttribute('aria-label', 'Serie temporal do recorte filtrado');
   const max = Math.max(1, ...pontos.map((p) => p.valor));
   for (const p of pontos) {
@@ -78,7 +78,7 @@ function tabela(registros) {
 }
 function mapaGrade(itens) {
   const caixa = el('div', 'mapa-grade');
-  caixa.setAttribute('role', 'img');
+  caixa.setAttribute('role', 'group');
   caixa.setAttribute('aria-label', 'Mapa em grade por grupo, intensidade pelo valor');
   const max = Math.max(1, ...itens.map((i) => i.valor));
   for (const item of itens) {

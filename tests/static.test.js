@@ -39,4 +39,9 @@ describe('estatico', () => {
     expect(ler('package.json')).toContain('calor-nos-municipios');
     expect(ler('index.html')).toContain('calor-nos-municipios');
   });
+  it('graficos interativos sem role img (axe nested-interactive)', () => {
+    const fonte = ler('src/app-bi.js');
+    expect(fonte).not.toContain("setAttribute('role', 'img')");
+    expect(fonte).toContain("setAttribute('role', 'group')");
+  });
 });
