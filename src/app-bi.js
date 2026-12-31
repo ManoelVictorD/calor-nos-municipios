@@ -84,7 +84,7 @@ function mapaGrade(itens) {
   for (const item of itens) {
     const celula = el('button', 'celula-mapa');
     celula.type = 'button';
-    celula.style.opacity = String(0.35 + 0.65 * (item.valor / max));
+    celula.style.borderWidth = `${2 + Math.round(4 * (item.valor / max))}px`;
     celula.append(el('strong', '', item.rotulo), el('span', '', formatar(item.valor)));
     celula.addEventListener('click', () => { estado.detalhe = item; renderizar(); });
     caixa.append(celula);
