@@ -1,8 +1,8 @@
 /* styles.css - identidade propria de Calor Nos Municipios: mapa de calor em papel de jornal, vermelho de alerta e azul de fonte. */
 :root {
   --fundo: #fdf3e7; --superficie: #fffaf2; --tinta: #33231a;
-  --suave: #33291f; --destaque: #5f150e; --acento: #123a5f;
-  --ok: #14532d; --alerta: #543a00; --grave: #7a1f16;
+  --suave: #1a1a1a; --destaque: #1a1a1a; --acento: #1a1a1a;
+  --ok: #1a1a1a; --alerta: #1a1a1a; --grave: #1a1a1a;
   --raio: 0.5rem; --fonte-titulo: Georgia, 'Times New Roman', serif; --fonte-texto: Verdana, Geneva, sans-serif;
   --espaco: clamp(1rem, 3vw, 2rem); --largura: 72rem;
 }
