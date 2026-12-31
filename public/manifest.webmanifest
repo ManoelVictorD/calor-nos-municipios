@@ -1,0 +1,55 @@
+{
+  "background_color": "#fffaf2",
+  "description": "Dashboard completo do alerta vermelho de calor: KPIs oficiais com variacao e fonte, filtros cruzados por regiao e nivel, serie temporal, ranking, distribuicao, mapa em grade, tabela ordenavel e exportavel, metodologia e divergencia entre fontes marcada como divergencia.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Calor Nos Municipios",
+  "orientation": "portrait",
+  "scope": "./",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "Tela principal no computador",
+      "sizes": "1440x900",
+      "src": "screenshots/resultado-desktop.png",
+      "type": "image/png"
+    },
+    {
+      "form_factor": "narrow",
+      "label": "Tela principal no celular",
+      "sizes": "390x844",
+      "src": "screenshots/resultado-mobile.png",
+      "type": "image/png"
+    }
+  ],
+  "short_name": "Calor Nos Municipios",
+  "shortcuts": [
+    {
+      "name": "Conferir meu prazo",
+      "short_name": "Conferir prazo",
+      "url": "./#conferir"
+    }
+  ],
+  "start_url": "./",
+  "theme_color": "#fdf3e7"
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calor Nos Municipios - dashboard do alerta vermelho por municipio e fonte</title>
+<meta name="description" content="Dashboard completo do alerta vermelho de calor: KPIs oficiais com variacao e fonte, filtros cruzados por regiao e nivel, serie temporal, ranking, distribuicao, mapa em grade, tabela ordenavel e exportavel, metodologia e divergencia entre fontes marcada como divergencia.">
+<meta name="theme-color" content="#fdf3e7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Calor Nos Municipios">
+<meta property="og:description" content="Dashboard completo do alerta vermelho de calor: KPIs oficiais com variacao e fonte, filtros cruzados por regiao e nivel, serie temporal, ranking, distribuicao, mapa em grade, tabela ordenavel e exportavel, metodologia e divergencia entre fontes marcada como divergencia.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calor Nos Municipios", "url": "https://manoelvictord.github.io/calor-nos-municipios/", "description": "Dashboard completo do alerta vermelho de calor: KPIs oficiais com variacao e fonte, filtros cruzados por regiao e nivel, serie temporal, ranking, distribuicao, mapa em grade, tabela ordenavel e exportavel, metodologia e divergencia entre fontes marcada como divergencia.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-faixa">
+<a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="assinatura" role="img" aria-label="Mapa em grade de municipios em tons de calor com termometro">
+      <p class="assinatura-nome" aria-hidden="true">Calor Nos Municipios</p>
+      <ul class="fatos" aria-hidden="true">
+        <li><strong>2,2 mil+</strong><span>municipios no alerta vermelho</span></li>
+        <li><strong>28/12 18h</strong><span>fim da vigencia do alerta</span></li>
+        <li><strong>5 graus</strong><span>acima da media por mais de 5 dias</span></li>
+      </ul>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">BI e Dashboards - alerta vermelho ate 28/12/2026</p>
+      <h1>Mais de 2,2 mil municipios.<span>A sua cidade esta dentro?</span></h1>
+      <p class="sub">Alerta vermelho do INMET ate <strong>28/12/2026 as 18h</strong>, com <strong>5 graus acima da media</strong> por mais de cinco dias. Explore o dashboard, cruze filtros e veja fonte, data e divergencia de cada numero.</p>
+      <nav class="nav" aria-label="Navegacao principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao">Confira o risco da sua cidade</h2>
+    <form id="form-conferencia" novalidate>
+      <ol class="trilha">
+      <li class="passo-form"><label class="campo-texto" for="campo-cidade">
+        <span><span class="passo-num">1</span> Nome da cidade</span>
+        <input id="campo-cidade" data-campo="cidade" type="text" placeholder="Ex.: Belo Horizonte">
+      </label></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">2</span> Regiao da cidade</legend>
+          <label class="opcao"><input type="radio" name="regiao" data-campo="regiao" value="sudeste"> Sudeste</label>
+          <label class="opcao"><input type="radio" name="regiao" data-campo="regiao" value="sul"> Sul</label>
+          <label class="opcao"><input type="radio" name="regiao" data-campo="regiao" value="centro-oeste"> Centro-Oeste</label>
+          <label class="opcao"><input type="radio" name="regiao" data-campo="regiao" value="nordeste"> Nordeste</label>
+          <label class="opcao"><input type="radio" name="regiao" data-campo="regiao" value="norte"> Norte</label>
+      </fieldset></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">3</span> Ha idoso, crianca ou doente cronico em casa?</legend>
+          <label class="opcao"><input type="radio" name="populacaoVulneravel" data-campo="populacaoVulneravel" value="sim"> Sim, ha pessoa vulneravel</label>
+          <label class="opcao"><input type="radio" name="populacaoVulneravel" data-campo="populacaoVulneravel" value="nao"> Nao ha</label>
+      </fieldset></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">4</span> A cidade tem ponto de hidratacao ou sombra publica conhecido?</legend>
+          <label class="opcao"><input type="radio" name="pontoHidratacao" data-campo="pontoHidratacao" value="sim"> Sim, conhecido</label>
+          <label class="opcao"><input type="radio" name="pontoHidratacao" data-campo="pontoHidratacao" value="nao"> Nao ou nao sei</label>
+      </fieldset></li>
+      </ol>
+      <div class="acoes">
+        <button class="botao-principal" type="submit">Avaliar a cidade</button>
+        <button class="botao-secundario" type="button" id="botao-exemplo">Ver exemplo preenchido</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  
+  <section id="dashboard" class="painel" aria-labelledby="titulo-dashboard">
+    <h2 id="titulo-dashboard" class="titulo-secao">Dashboard completo</h2>
+    <p class="nota">Filtros cruzam KPIs, graficos, mapa e tabela. Clique em barra, coluna, celula ou linha para o detalhe. Agregado oficial com fonte separado da amostra sintetica rotulada.</p>
+    <div class="bi-filtros">
+      <label>Regiao<select id="filtro-a"></select></label>
+      <label>Nivel da amostra<select id="filtro-b"></select></label>
+      <label>Busca<input id="busca" type="search" placeholder="Buscar no recorte"></label>
+      <button class="botao-secundario" type="button" id="limpar">Limpar filtros</button>
+      <button class="botao-secundario" type="button" id="exportar-csv">Exportar CSV do recorte</button>
+    </div>
+    <div class="bi-abas" role="tablist" aria-label="Visoes do dashboard">
+      <button type="button" role="tab" data-aba="visao">Visao geral</button>
+      <button type="button" role="tab" data-aba="serie">Serie temporal</button>
+      <button type="button" role="tab" data-aba="ranking">Ranking</button>
+      <button type="button" role="tab" data-aba="distribuicao">Distribuicao</button>
+      <button type="button" role="tab" data-aba="mapa">Mapa</button>
+      <button type="button" role="tab" data-aba="tabela">Tabela</button>
+      <button type="button" role="tab" data-aba="metodologia">Metodologia e fontes</button>
+    </div>
+    <div id="bi-conteudo" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao">Salvos neste aparelho</h2>
+    <p class="nota">Nada sai do aparelho. Exporte para guardar ou levar para outro navegador.</p>
+    <div id="lista-salvos"></div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="botao-secundario" type="button" id="exportar">Exportar JSON</button>
+      <label class="botao-secundario arquivo">Importar JSON<input id="importar" type="file" accept="application/json"></label>
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li>INMET, alerta vermelho de calor emitido em 23/12/2026 e valido ate 28/12/2026 as 18h, cobrindo mais de 2,2 mil municipios, com temperaturas 5 graus acima da media por mais de cinco dias (conferido em 2026-12-23).</li>
+        <li>Climatempo projeta calor ate 01/01/2027, conforme divulgacao de dezembro de 2026; projecao nao e vigencia oficial do alerta (conferido em 2026-12-23).</li>
+        <li>Idosos, criancas e doentes cronicos sao os mais vulneraveis na onda de calor, conforme divulgacao de dezembro de 2026 (conferido em 2026-12-23).</li>
+    </ul>
+    <p class="nota">O agregado oficial e o do INMET com data; a amostra por municipio e sintetica e rotulada, para demonstrar o recorte sem inventar dado municipal. Divergencia entre fontes aparece como divergencia, nunca como certeza. Confira o aviso vigente no INMET antes de decidir.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Calor Nos Municipios - ferramenta educativa, gratuita e local. Sem cadastro, sem senha, sem coleta.</p></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/app-bi.js"></script>
+</body>
+</html>

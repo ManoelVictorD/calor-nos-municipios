@@ -1,0 +1,3 @@
+# Design - Calor Nos Municipios
+
+Identidade propria: mapa de calor em papel de jornal, vermelho de alerta e azul de fonte. Paleta #fdf3e7, #b3261e, #1d4e89; tipografia Georgia, 'Times New Roman', serif nos titulos e Verdana, Geneva, sans-serif no texto; layout faixa, raio 0.5rem. Nunca paleta da consultoria, nunca molde generico: a assinatura visual nasce do objeto do dominio (Mapa em grade de municipios em tons de calor com termometro). Estados completos: vazio, erro, carregando, sucesso e salvo. Alvos de toque de pelo menos 44 px, foco visivel, contraste conferido no gate visual, responsivo de 320 a 1920 px.
