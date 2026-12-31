@@ -106,3 +106,13 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 .detalhe { border: 3px solid var(--acento); border-radius: var(--raio); padding: 1rem; margin: 1rem 0; background: var(--fundo); }
 .vazio { border: 2px dashed var(--suave); padding: 1rem; border-radius: var(--raio); }
 @media (max-width: 760px) { .barra-linha { grid-template-columns: 1fr; } .tabela { font-size: .9rem; } }
+
+/* Contencao responsiva: nenhum bloco estoura a largura do aparelho. */
+.assinatura { max-width: 100%; overflow-wrap: anywhere; }
+.topo-grade, .coluna, .painel { max-width: 100%; }
+.coluna > *, .topo-grade > *, .painel > * { min-width: 0; }
+.bi-filtros label { min-width: 0; }
+.bi-filtros select, .bi-filtros input { max-width: 100%; }
+.tabela { table-layout: fixed; }
+.tabela th, .tabela td { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .assinatura { box-shadow: none; } }
