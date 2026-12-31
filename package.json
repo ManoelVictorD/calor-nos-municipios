@@ -2,7 +2,7 @@
   "description": "Dashboard completo do alerta vermelho de calor: KPIs oficiais com variacao e fonte, filtros cruzados por regiao e nivel, serie temporal, ranking, distribuicao, mapa em grade, tabela ordenavel e exportavel, metodologia e divergencia entre fontes marcada como divergencia.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
