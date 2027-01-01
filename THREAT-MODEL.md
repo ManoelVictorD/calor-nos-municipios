@@ -22,3 +22,24 @@ Aplicacao estatica local (PWA) publicada no GitHub Pages. Nenhum dado do usuario
 ## Fora de escopo declarado
 
 O agregado oficial e o do INMET com data; a amostra por municipio e sintetica e rotulada, para demonstrar o recorte sem inventar dado municipal. Divergencia entre fontes aparece como divergencia, nunca como certeza. Confira o aviso vigente no INMET antes de decidir.
+
+## Catalogo A57-A64 aplicado a este painel
+
+| Item | Leitura neste repo | Controle ou N/A justificado |
+|---|---|---|
+| A57 catalogo de ameacas | Numero de calor sem fonte, amostra lida como oficial e exportacao com formula sao as ameacas vivas | Agregado do INMET separado da amostra sintetica rotulada em `src/lib/bi-dados.js` |
+| A58 ASVS por risco | Sem login nem coleta; o dano e decisao de prefeitura ou familia sobre numero errado | Fonte e data em cada KPI, divergencia marcada como divergencia |
+| A59 LLM e agente | N/A: nenhum modelo ou agente gera os numeros do painel | Agregacao deterministica e testavel em `src/lib/bi-core.js` |
+| A60 KEV e inventario | Cadeia npm do Vite, Vitest e Stryker | `npm audit --audit-level=high`, Dependabot com cooldown e SBOM no CI |
+| A61 SLSA e procedencia | Dashboard estatico publicado no Pages | Actions por SHA de 40 caracteres e `actions.lock` verificado no job de lockfile |
+| A62 superficies extras | Leitura no celular durante a onda de calor, inclusive offline | PWA com `public/sw.js` e manifest; sem aplicativo desktop nem IoT |
+| A63 humano e social | Boato de cidade fora do alerta ou projecao lida como vigencia oficial | Vigencia do INMET e projecao da Climatempo nunca somadas; roteiro manda confirmar no aviso vigente |
+| A64 deteccao e resposta | Uptime horario, frescor diario e canario A49 vigiam o painel | Issue de alerta do uptime e procedimento em `docs/INCIDENT-RESPONSE.md` |
+
+## Matriz de testes A65
+
+As camadas de teste estao em `docs/MATRIZ-TESTES.md`: unidade do BI,
+estados da interface, fuzz, mutacao, regressao visual em tres tamanhos
+com axe e console silencioso, mais os testes antecipatorios de
+permutacao e soma diferencial em `tests/antecipatorios.test.js`.
+Hardware e firmware nao existem neste produto.

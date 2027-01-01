@@ -6,3 +6,32 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 }
+
+/* Cores forcadas do Windows (ESP-16): vermelho de alerta e azul de
+   fonte somem neste modo, entao nivel e celula do mapa em grade se
+   distinguem por borda, contorno e rotulo, nunca so pela cor. */
+@media (forced-colors: active) {
+  body, .painel, .veredito-cartao, .kpi, .metrica, .sinal, .grafico, .tabela {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .celula-mapa, .barra-trilho {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .barra-preenchida { background: Highlight; forced-color-adjust: none; }
+  .sinal { border-left: thick solid CanvasText; }
+  .sinal-grave { border-left-style: double; border-left-width: thick; }
+  .kpi-valor, .metrica-valor, .veredito-titulo, .kicker { color: CanvasText; }
+  .botao-principal, .botao-secundario, .ordenar {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  .bi-abas [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: 2px; }
+}
